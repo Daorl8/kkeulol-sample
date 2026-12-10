@@ -13,7 +13,7 @@
 <meta property="og:title" content="끌올에스테틱 KKEULOL | 대전 둔산동 피부관리" />
 <meta property="og:description" content="13년 경력 피부전문가가 직접 설립한 프리미엄 에스테틱 · 둔산본점 · 청주점 · 신탄점" />
 <meta property="og:url" content="https://kkeulol-sample.lgt3232.workers.dev/" />
-<meta property="og:image" content="https://kkeulol-sample.lgt3232.workers.dev/og-kk-v01.jpg" />
+<meta property="og:image" content="https://kkeulol-sample.lgt3232.workers.dev/og-kk-v02.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -26,7 +26,7 @@
   "name": "끌올에스테틱 둔산본점",
   "alternateName": "KKEULOL",
   "url": "https://kkeulol-sample.lgt3232.workers.dev/",
-  "image": "https://kkeulol-sample.lgt3232.workers.dev/og-kk-v01.jpg",
+  "image": "https://kkeulol-sample.lgt3232.workers.dev/og-kk-v02.jpg",
   "telephone": "+82-507-1390-2643",
   "address": { "@type": "PostalAddress", "streetAddress": "둔산중로78번길 26 B101호", "addressLocality": "서구", "addressRegion": "대전광역시", "addressCountry": "KR" },
   "openingHoursSpecification": [
@@ -114,7 +114,7 @@ section[id]{ scroll-margin-top:calc(var(--head) + 10px); }
 .head > p:not([class]){ max-width:40em; }
 
 /* 히어로 */
-.hero{ background:var(--sage); color:var(--white); }
+.hero{ background:var(--sage); color:var(--white); overflow:hidden; }
 .hero .wrap{ display:grid; gap:0; padding-top:0; padding-bottom:0; }
 .hero .txt{ padding:40px 0 36px; }
 .hero .mark{ width:54px; height:auto; }
@@ -129,8 +129,10 @@ section[id]{ scroll-margin-top:calc(var(--head) + 10px); }
 .hero .btn.main{ background:var(--white); color:var(--sage-d); }
 .hero :focus-visible{ outline-color:var(--white); }
 @media (hover:hover){ .hero .btn:hover{ background:var(--ink); border-color:var(--ink); color:var(--white); } }
-.hero figure{ margin:0 calc(var(--gut) * -1); }
-.hero figure img{ width:100%; aspect-ratio:4/5; max-height:62svh; object-fit:cover; object-position:50% 20%; }
+.hero .slides{ position:relative; margin:0 calc(var(--gut) * -1); aspect-ratio:4/5; max-height:62svh; width:auto; overflow:hidden; background:var(--sage-d); }
+.hero .slides img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity 1.2s ease; }
+.hero .slides img.on{ opacity:1; }
+.hero .slides .cap{ position:absolute; left:16px; bottom:16px; padding:.25em .9em; background:rgba(38,48,31,.72); color:var(--white); border-radius:var(--r); font-size:.88rem; font-weight:600; letter-spacing:.04em; }
 
 /* 띠 */
 .facts{ background:var(--white); border-bottom:1px solid var(--line); }
@@ -213,8 +215,6 @@ html:not(.js) .btabs{ display:none; }
 .hours{ display:grid; grid-template-columns:auto minmax(0,1fr); gap:2px 12px; }
 .hours span:nth-child(odd){ font-weight:600; }
 .bpanel .btns{ margin-top:20px; }
-.roompic img{ width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:var(--r); }
-.bintro{ margin-bottom:22px; max-width:32em; }
 .mapframe{ display:block; width:100%; height:400px; margin-top:28px; border:1px solid var(--line); border-radius:var(--r); filter:saturate(.8); }
 
 /* 푸터 · 하단 바 */
@@ -235,7 +235,7 @@ html:not(.js) .btabs{ display:none; }
 /* 나타나기 */
 .js .reveal{ opacity:0; transform:translateY(16px); transition:opacity .7s ease, transform .7s ease; }
 .js .reveal.is-in{ opacity:1; transform:none; }
-@media (prefers-reduced-motion:reduce){ .js .reveal{ transform:none; transition:opacity .4s; } }
+@media (prefers-reduced-motion:reduce){ .js .reveal{ transform:none; transition:opacity .4s; } .hero .slides img{ transition:opacity .4s; } }
 
 @media (min-width:700px){
   .facts ul{ grid-template-columns:repeat(4,minmax(0,1fr)); }
@@ -251,12 +251,11 @@ html:not(.js) .btabs{ display:none; }
   .site-foot{ padding-bottom:56px; }
   .hero .wrap{ grid-template-columns:minmax(0,7fr) minmax(0,5fr); align-items:stretch; gap:48px; }
   .hero .txt{ align-self:center; padding:72px 0; }
-  .hero figure{ margin:0 calc(var(--gut) * -1) 0 0; }
-  .hero figure img{ height:100%; max-height:none; aspect-ratio:auto; min-height:560px; }
+  .hero .slides{ margin:0 calc(-1 * (var(--gut) + max(0px, (100vw - var(--wrap)) / 2))) 0 0; aspect-ratio:auto; max-height:none; min-height:600px; }
   .about .grid{ grid-template-columns:minmax(0,6fr) minmax(0,5fr); gap:64px; align-items:center; }
   .cares{ grid-template-columns:repeat(4,minmax(0,1fr)); }
   .academy .grid{ grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:64px; align-items:center; }
-  .bgrid{ grid-template-columns:minmax(0,6fr) minmax(0,5fr); gap:48px; align-items:start; }
+  .bpanel .ways, .bpanel .info{ max-width:760px; }
   .mapframe{ height:440px; }
 }
 @media (max-width:899.98px){
@@ -319,7 +318,13 @@ html:not(.js) .btabs{ display:none; }
           <a class="btn" href="https://pf.kakao.com/_PrxeQb" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-chat"/></svg>카카오채널 문의</a>
         </div>
       </div>
-      <figure><img src="kk-owner.webp" alt="검은 재킷을 입은 끌올에스테틱 대표원장" width="864" height="1080" fetchpriority="high" decoding="async" /></figure>
+      <figure class="slides" aria-label="지점 내부 사진">
+        <img class="on" src="kk-h1.webp" alt="청주점 안내 데스크와 펜던트 조명" width="960" height="1280" fetchpriority="high" decoding="async" data-branch="청주점" />
+        <img src="kk-h2.webp" alt="신탄점 대기 공간과 아치형 커튼" width="960" height="1280" decoding="async" fetchpriority="low" data-branch="신탄점" />
+        <img src="kk-h3.webp" alt="청주점 관리실 베드와 장비" width="627" height="836" decoding="async" fetchpriority="low" data-branch="청주점" />
+        <img src="kk-h4.webp" alt="신탄점 관리실 베드와 장비" width="960" height="1280" decoding="async" fetchpriority="low" data-branch="신탄점" />
+        <figcaption class="cap" aria-hidden="true">청주점</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -422,13 +427,11 @@ html:not(.js) .btabs{ display:none; }
             </dl>
             <div class="btns"><a class="btn main" href="https://naver.me/FlcJdSz9" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-cal"/></svg>네이버 예약</a><a class="btn" href="https://map.naver.com/p/entry/place/1989877459" target="_blank" rel="noopener">네이버 지도 길찾기</a></div>
           </div>
-          <figure class="roompic"><img src="kk-room.webp" alt="관리 베드와 장비가 놓인 둔산본점 관리실" width="1080" height="845" loading="lazy" decoding="async" /></figure>
         </div>
         <iframe class="mapframe" src="https://www.google.com/maps?q=%EB%8C%80%EC%A0%84%20%EC%84%9C%EA%B5%AC%20%EB%91%94%EC%82%B0%EC%A4%91%EB%A1%9C78%EB%B2%88%EA%B8%B8%2026&amp;z=17&amp;output=embed" title="끌올에스테틱 둔산본점 위치 지도 · 대전 서구 둔산중로78번길 26" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
       </div>
       <div class="bpanel" id="bp-cj" role="tabpanel" aria-labelledby="b-cj" tabindex="0">
         <h3>청주점</h3>
-        <p class="lead bintro">7년 경력의 피부관리 전문가가 직접 상담부터 관리까지 진행하는 <span class="nw">1:1 맞춤 프리미엄 에스테틱입니다.</span></p>
         <dl class="ways">
           <div><dt>위치</dt><dd>청주고속버스터미널 및 커넥트현대 청주에서 도보 약 5분 거리에 위치해 있습니다.</dd></div>
           <div><dt>도보 이용 시</dt><dd>동광모닝스카이 건물 앞 시계 아래 오른쪽 골목으로 들어오시면 끌올에스테틱 간판이 바로 보입니다.</dd></div>
@@ -488,6 +491,10 @@ html:not(.js) .btabs{ display:none; }
   }, 1600);
   var tk=false;
   window.addEventListener('scroll',function(){ if(tk) return; tk=true; requestAnimationFrame(function(){ tk=false; items.forEach(function(el){ if(!el.classList.contains('is-in') && el.getBoundingClientRect().top < window.innerHeight){ show(el); } }); }); },{passive:true});
+
+  /* 히어로 지점 사진 페이드(setInterval · 4.5초 · R-68: 동작 줄이기에서도 넘김 · 전환만 짧게) */
+  var sl=[].slice.call(document.querySelectorAll('.hero .slides img')), cap=document.querySelector('.hero .slides .cap'), si=0;
+  if(sl.length>1){ setInterval(function(){ sl[si].classList.remove('on'); si=(si+1)%sl.length; sl[si].classList.add('on'); if(cap){ cap.textContent=sl[si].getAttribute('data-branch'); } }, 4500); }
 
   /* 탭(가격 · 지점) · 탭 목록마다 따로 · JS 없으면 전부 보임 · 좌우 화살표 · Home/End */
   var lists=[].slice.call(document.querySelectorAll('[role="tablist"]'));
