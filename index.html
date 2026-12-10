@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>끌올에스테틱 KKEULOL | 대전 둔산동 윤곽 · 웨딩 · 여드름 · 바디 관리 · 둔산본점 · 청주점 · 신탄점</title>
-<meta name="description" content="13년 경력 피부전문가가 직접 설립한 프리미엄 에스테틱, 끌올에스테틱. 대표원장 1:1 케어 · 하루 단 4명 예약제. 둔산본점 · 청주점 · 신탄점." />
+<meta name="description" content="13년 경력 피부전문가가 직접 설립한 프리미엄 에스테틱, 끌올에스테틱. 1:1 맞춤케어 · 예약제 운영. 둔산본점 · 청주점 · 신탄점." />
 <link rel="canonical" href="https://kkeulol-sample.lgt3232.workers.dev/" />
 <meta name="theme-color" content="#4F6A47" />
 <meta property="og:type" content="website" />
@@ -35,7 +35,7 @@
     { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "12:00", "closes": "15:00" }
   ],
   "department": [
-    { "@type": "BeautySalon", "name": "끌올에스테틱 청주점", "telephone": "+82-507-1389-4016", "address": { "@type": "PostalAddress", "streetAddress": "가로수로1164번길 41-33 1층 107호", "addressLocality": "흥덕구", "addressRegion": "충청북도 청주시", "addressCountry": "KR" },
+    { "@type": "BeautySalon", "name": "끌올에스테틱 청주점", "telephone": "+82-507-1389-4016", "address": { "@type": "PostalAddress", "streetAddress": "가로수로1164번길 41-33 1층 107호", "addressLocality": "청주시 흥덕구", "addressRegion": "충청북도", "addressCountry": "KR" },
       "openingHoursSpecification": [ { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "10:00", "closes": "20:00" }, { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "11:00", "closes": "16:00" } ] },
     { "@type": "BeautySalon", "name": "끌올에스테틱 신탄점", "telephone": "+82-10-4444-2643", "address": { "@type": "PostalAddress", "streetAddress": "대청로 43 동일스위트1단지 후문상가 B동 207호", "addressLocality": "대덕구", "addressRegion": "대전광역시", "addressCountry": "KR" },
       "openingHoursSpecification": [ { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "10:00", "closes": "21:00" }, { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "15:00" } ] }
@@ -130,8 +130,10 @@ section[id]{ scroll-margin-top:calc(var(--head) + 10px); }
 .hero :focus-visible{ outline-color:var(--white); }
 @media (hover:hover){ .hero .btn:hover{ background:var(--ink); border-color:var(--ink); color:var(--white); } }
 .hero .slides{ position:relative; margin:0 calc(var(--gut) * -1); aspect-ratio:4/5; max-height:62svh; width:calc(100% + 2 * var(--gut)); overflow:hidden; background:var(--sage-d); }
-.hero .slides img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity 1.2s ease; }
-.hero .slides img.on{ opacity:1; }
+.hero .slides img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; z-index:0; transition:opacity 1.2s ease; }
+.hero .slides img.prev{ opacity:1; z-index:1; transition:none; }
+.hero .slides img.on{ opacity:1; z-index:2; }
+.hero .slides .cap{ z-index:3; }
 .hero .slides .cap{ position:absolute; left:16px; bottom:16px; padding:.25em .9em; background:rgba(38,48,31,.72); color:var(--white); border-radius:var(--r); font-size:.88rem; font-weight:600; letter-spacing:.04em; }
 
 /* 띠 */
@@ -140,7 +142,7 @@ section[id]{ scroll-margin-top:calc(var(--head) + 10px); }
 .facts li{ padding:18px 10px; text-align:center; font-size:.93rem; font-weight:600; color:var(--ink); border-left:1px solid var(--line); border-top:1px solid var(--line); }
 .facts li:nth-child(odd){ border-left:0; }
 .facts li:nth-child(-n+2){ border-top:0; }
-.facts li span{ display:block; font-family:var(--display); font-size:1rem; letter-spacing:.1em; color:var(--sage); }
+.facts li span{ display:block; font-family:var(--display); font-weight:400; font-size:1rem; letter-spacing:.1em; color:var(--sage); }
 
 /* 소개 */
 .about .grid{ display:grid; gap:32px; }
@@ -331,10 +333,10 @@ html:not(.js) .btabs{ display:none; }
 
   <div class="facts" aria-label="한눈에 보기">
     <ul class="wrap">
-      <li><span>1 : 1</span>1:1 맞춤케어</li>
-      <li><span>Reserved</span>예약제 운영</li>
-      <li><span>Custom</span>회차별 맞춤관리</li>
-      <li><span>No kids</span>노키즈존</li>
+      <li><span aria-hidden="true">1 : 1</span>1:1 맞춤케어</li>
+      <li><span aria-hidden="true">Reserved</span>예약제 운영</li>
+      <li><span aria-hidden="true">Custom</span>회차별 맞춤관리</li>
+      <li><span aria-hidden="true">No kids</span>노키즈존</li>
     </ul>
   </div>
 
@@ -492,7 +494,7 @@ html:not(.js) .btabs{ display:none; }
 
   /* 히어로 지점 사진 페이드(setInterval · 4.5초 · R-68: 동작 줄이기에서도 넘김 · 전환만 짧게) */
   var sl=[].slice.call(document.querySelectorAll('.hero .slides img')), cap=document.querySelector('.hero .slides .cap'), si=0;
-  if(sl.length>1){ setInterval(function(){ sl[si].classList.remove('on'); si=(si+1)%sl.length; sl[si].classList.add('on'); if(cap){ cap.textContent=sl[si].getAttribute('data-branch'); } }, 4500); }
+  if(sl.length>1){ setInterval(function(){ sl.forEach(function(im){ im.classList.remove('prev'); }); var old=sl[si]; old.classList.remove('on'); old.classList.add('prev'); si=(si+1)%sl.length; sl[si].classList.add('on'); if(cap){ cap.textContent=sl[si].getAttribute('data-branch'); } }, 4500); }
 
   /* 탭(가격 · 지점) · 탭 목록마다 따로 · JS 없으면 전부 보임 · 좌우 화살표 · Home/End */
   var lists=[].slice.call(document.querySelectorAll('[role="tablist"]'));
