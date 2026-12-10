@@ -34,14 +34,20 @@
     { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday"], "opens": "11:00", "closes": "22:00" },
     { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "12:00", "closes": "15:00" }
   ],
+  "department": [
+    { "@type": "BeautySalon", "name": "끌올에스테틱 청주점", "telephone": "+82-507-1389-4016", "address": { "@type": "PostalAddress", "streetAddress": "가로수로1164번길 41-33 1층 107호", "addressLocality": "흥덕구", "addressRegion": "충청북도 청주시", "addressCountry": "KR" },
+      "openingHoursSpecification": [ { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "10:00", "closes": "20:00" }, { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "11:00", "closes": "16:00" } ] },
+    { "@type": "BeautySalon", "name": "끌올에스테틱 신탄점", "telephone": "+82-10-4444-2643", "address": { "@type": "PostalAddress", "streetAddress": "대청로 43 동일스위트1단지 후문상가 B동 207호", "addressLocality": "대덕구", "addressRegion": "대전광역시", "addressCountry": "KR" },
+      "openingHoursSpecification": [ { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "10:00", "closes": "21:00" }, { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "15:00" } ] }
+  ],
   "sameAs": ["https://www.instagram.com/kkeulol_aesthetic"]
 }
 </script>
-<link rel="preload" as="font" type="font/woff2" href="kk-pretendard-v01.woff2" crossorigin />
+<link rel="preload" as="font" type="font/woff2" href="kk-pretendard-v02.woff2" crossorigin />
 <script>document.documentElement.className+=' js';</script>
 <style>
 @font-face{ font-family:"KK Display"; font-style:normal; font-weight:400; font-display:swap; src:url("kk-italiana-v01.woff2") format("woff2"); }
-@font-face{ font-family:"KK Sans"; font-style:normal; font-weight:400 700; font-display:swap; src:url("kk-pretendard-v01.woff2") format("woff2"); }
+@font-face{ font-family:"KK Sans"; font-style:normal; font-weight:400 700; font-display:swap; src:url("kk-pretendard-v02.woff2") format("woff2"); }
 
 /* 끌올에스테틱 · "Sage Atelier" (v0.1) — 사장님 피드 세이지 그린 카드 + 누드 베이지 · K/O 모노그램 · Italiana 영문(로고 KKEULOL의 가는 세리프 결) + Pretendard · 지점 3곳 탭 · 모서리 2px */
 :root{
@@ -208,9 +214,7 @@ html:not(.js) .btabs{ display:none; }
 .hours span:nth-child(odd){ font-weight:600; }
 .bpanel .btns{ margin-top:20px; }
 .roompic img{ width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:var(--r); }
-.bempty{ padding:28px 24px; background:var(--white); border:1px solid var(--line); border-radius:var(--r); }
-.bempty p + p{ margin-top:8px; }
-.bempty .btns{ margin-top:18px; }
+.bintro{ margin-bottom:22px; max-width:32em; }
 .mapframe{ display:block; width:100%; height:400px; margin-top:28px; border:1px solid var(--line); border-radius:var(--r); filter:saturate(.8); }
 
 /* 푸터 · 하단 바 */
@@ -372,7 +376,7 @@ html:not(.js) .btabs{ display:none; }
       <div class="mpanel" id="p-line" role="tabpanel" aria-labelledby="t-line" tabindex="0"><h3>Contour</h3><div class="mgroups"><div class="mgroup"><h4>끌올 회원가</h4><ul class="mlist"><li><span>3D 윤곽 3종 (50MIN)</span><b>99,000원</b></li><li><span>끌올 윤곽 5종 MAX (80MIN)</span><b>250,000원</b></li></ul></div><div class="mgroup"><h4>탄력 리프팅</h4><ul class="mlist"><li><span>모찌탱탱 끌프팅</span><b>99,000원</b></li></ul></div></div></div>
       <div class="mpanel" id="p-acne" role="tabpanel" aria-labelledby="t-acne" tabindex="0"><h3>Trouble</h3><div class="mgroups"><div class="mgroup"><h4>여드름 흔적 순삭</h4><ul class="mlist"><li><span>여드름 흔적 순삭 (40MIN)</span><b>88,000원</b></li><li><span>PREMIUM 순금필 (45MIN)</span><b>180,000원</b></li></ul></div><div class="mgroup"><h4>끌올 트러블 care</h4><ul class="mlist"><li><span>여드름 4주 패키지</span><b>399,000원</b></li><li><span>여드름 10주 패키지</span><b>899,000원</b></li></ul></div><div class="mgroup"><h4>맨즈케어</h4><ul class="mlist"><li><span>풀페이스 스케일링+수분 (30MIN)</span><b>39,900원</b></li><li><span>여드름 빠이 (50MIN)</span><b>69,900원</b></li></ul></div></div></div>
       <div class="mpanel" id="p-body" role="tabpanel" aria-labelledby="t-body" tabindex="0"><h3>Body</h3><div class="mgroups"><div class="mgroup"><h4>바디 프로그램</h4><ul class="mlist"><li><span>전신관리</span><b>180,000원</b></li><li><span>후면 전신</span><b>130,000원</b></li><li><span>상체 (등 + 복부 + 가슴)</span><b>130,000원</b></li><li><span>등·골반</span><b>80,000원</b></li><li><span>하체+골반</span><b>70,000원</b></li><li><span>복부 S-수기+에너지테라피+캐비테이션</span><b>70,000원</b></li></ul></div><div class="mgroup"><h4>바이오본드 집중 회복관리</h4><ul class="mlist"><li><span>팔 바이오본드 집중관리 5회</span><b>750,000원</b></li><li><span>복부 바이오본드 집중관리 5회</span><b>980,000원</b></li><li><span>허벅지 바이오본드 집중관리 5회</span><b>1,180,000원</b></li><li><span>등 브라라인 바이오본드 관리 5회</span><b>790,000원</b></li><li><span>상체 통합 바이오본드 관리 5회</span><b>1,320,000원</b></li><li><span>하체 통합 바이오본드 관리 5회</span><b>1,580,000원</b></li><li><span>전신 바이오본드 집중관리 5회</span><b>2,480,000원</b></li></ul></div></div></div>
-      <p class="mnote">가격은 둔산본점 네이버 플레이스 가격표 기준이에요(회원가 표시 항목 포함). 지점별 가격과 첫 방문 혜택은 예약 · 문의 때 안내드려요.</p>
+      <p class="mnote">가격은 둔산본점 네이버 플레이스 가격표 기준이에요(회원가 표시 항목 포함). 청주점 · 신탄점은 메뉴와 가격이 다를 수 있어요. 첫 방문 혜택은 예약 · 문의 때 안내드려요.</p>
     </div>
   </section>
 
@@ -424,19 +428,32 @@ html:not(.js) .btabs{ display:none; }
       </div>
       <div class="bpanel" id="bp-cj" role="tabpanel" aria-labelledby="b-cj" tabindex="0">
         <h3>청주점</h3>
-        <div class="bempty">
-          <p class="lead">청주점</p>
-          <p>위치 · 예약은 카카오채널로 문의해 주세요.</p>
-          <div class="btns"><a class="btn main" href="https://pf.kakao.com/_PrxeQb" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-chat"/></svg>카카오채널 문의</a></div>
-        </div>
+        <p class="lead bintro">7년 경력의 피부관리 전문가가 직접 상담부터 관리까지 진행하는 <span class="nw">1:1 맞춤 프리미엄 에스테틱입니다.</span></p>
+        <dl class="ways">
+          <div><dt>위치</dt><dd>청주고속버스터미널 및 커넥트현대 청주에서 도보 약 5분 거리에 위치해 있습니다.</dd></div>
+          <div><dt>도보 이용 시</dt><dd>동광모닝스카이 건물 앞 시계 아래 오른쪽 골목으로 들어오시면 끌올에스테틱 간판이 바로 보입니다.</dd></div>
+          <div><dt>자차 이용 시</dt><dd>대하마트 옆 골목으로 진입하여 동광모닝스카이 오피스텔 주차장을 이용해 주세요.<br />주차 후 1층 건물 밖으로 나와 오른쪽으로 이동하시면 이마트24 편의점이 있습니다.<br />편의점에서 오른쪽으로 꺾은 뒤 다시 왼쪽으로 꺾으시면 매장이 바로 보입니다.<br />길을 찾기 어려우시면 편하게 연락 주세요.</dd></div>
+        </dl>
+        <dl class="info">
+          <div class="row"><dt>주소</dt><dd>충북 청주시 흥덕구 가로수로1164번길 41-33 <span class="nw">1층 107호</span></dd></div>
+          <div class="row"><dt>시간</dt><dd><span class="hours"><span>월 – 금</span><span class="nw">10:00 - 20:00</span><span>토</span><span class="nw">11:00 - 16:00</span><span>일</span><span>정기휴무 (매주 일요일)</span></span></dd></div>
+          <div class="row"><dt>문의</dt><dd><a href="tel:050713894016">0507-1389-4016</a> · <a href="https://www.instagram.com/kkeulol_cheongju" target="_blank" rel="noopener">인스타그램 <span class="nw">@kkeulol_cheongju</span></a></dd></div>
+        </dl>
+        <div class="btns"><a class="btn main" href="https://pf.kakao.com/_PrxeQb" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-chat"/></svg>카카오채널 문의</a><a class="btn" href="https://map.naver.com/p/entry/place/2071958937" target="_blank" rel="noopener">네이버 지도 길찾기</a></div>
+        <iframe class="mapframe" src="https://www.google.com/maps?q=%EC%B6%A9%EB%B6%81%20%EC%B2%AD%EC%A3%BC%EC%8B%9C%20%ED%9D%A5%EB%8D%95%EA%B5%AC%20%EA%B0%80%EB%A1%9C%EC%88%98%EB%A1%9C1164%EB%B2%88%EA%B8%B8%2041-33&amp;z=17&amp;output=embed" title="끌올에스테틱 청주점 위치 지도 · 충북 청주시 흥덕구 가로수로1164번길 41-33" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
       </div>
       <div class="bpanel" id="bp-st" role="tabpanel" aria-labelledby="b-st" tabindex="0">
         <h3>신탄점</h3>
-        <div class="bempty">
-          <p class="lead">신탄점</p>
-          <p>수강 및 예약문의 <a href="tel:01044442643">010-4444-2643</a></p>
-          <div class="btns"><a class="btn main" href="sms:01044442643"><svg aria-hidden="true"><use href="#i-msg"/></svg>문자 문의</a><a class="btn" href="https://pf.kakao.com/_PrxeQb" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-chat"/></svg>카카오채널 문의</a></div>
-        </div>
+        <dl class="ways">
+          <div><dt>위치</dt><dd>동일스위트 1단지 후문상가 B동 207호</dd></div>
+        </dl>
+        <dl class="info">
+          <div class="row"><dt>주소</dt><dd>대전 대덕구 대청로 43 동일스위트1단지 <span class="nw">후문상가 B동 207호</span></dd></div>
+          <div class="row"><dt>시간</dt><dd><span class="hours"><span>월 – 금</span><span class="nw">10:00 - 21:00</span><span>토</span><span class="nw">10:00 - 15:00</span><span>일</span><span>정기휴무 (매주 일요일)</span></span></dd></div>
+          <div class="row"><dt>문의</dt><dd><a href="sms:01044442643">문자 010-4444-2643</a> · <a href="https://pf.kakao.com/_PrxeQb" target="_blank" rel="noopener">카카오채널</a></dd></div>
+        </dl>
+        <div class="btns"><a class="btn main" href="https://pf.kakao.com/_PrxeQb" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-chat"/></svg>카카오채널 예약</a><a class="btn" href="https://map.naver.com/p/entry/place/1757308352" target="_blank" rel="noopener">네이버 지도 길찾기</a></div>
+        <iframe class="mapframe" src="https://www.google.com/maps?q=%EB%8C%80%EC%A0%84%20%EB%8C%80%EB%8D%95%EA%B5%AC%20%EB%8C%80%EC%B2%AD%EB%A1%9C%2043&amp;z=17&amp;output=embed" title="끌올에스테틱 신탄점 위치 지도 · 대전 대덕구 대청로 43 동일스위트1단지" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
       </div>
     </div>
   </section>
