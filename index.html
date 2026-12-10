@@ -43,11 +43,11 @@
   "sameAs": ["https://www.instagram.com/kkeulol_aesthetic"]
 }
 </script>
-<link rel="preload" as="font" type="font/woff2" href="kk-pretendard-v02.woff2" crossorigin />
+<link rel="preload" as="font" type="font/woff2" href="kk-pretendard-v03.woff2" crossorigin />
 <script>document.documentElement.className+=' js';</script>
 <style>
 @font-face{ font-family:"KK Display"; font-style:normal; font-weight:400; font-display:swap; src:url("kk-italiana-v01.woff2") format("woff2"); }
-@font-face{ font-family:"KK Sans"; font-style:normal; font-weight:400 700; font-display:swap; src:url("kk-pretendard-v02.woff2") format("woff2"); }
+@font-face{ font-family:"KK Sans"; font-style:normal; font-weight:400 700; font-display:swap; src:url("kk-pretendard-v03.woff2") format("woff2"); }
 
 /* 끌올에스테틱 · "Sage Atelier" (v0.1) — 사장님 피드 세이지 그린 카드 + 누드 베이지 · K/O 모노그램 · Italiana 영문(로고 KKEULOL의 가는 세리프 결) + Pretendard · 지점 3곳 탭 · 모서리 2px */
 :root{
@@ -129,7 +129,7 @@ section[id]{ scroll-margin-top:calc(var(--head) + 10px); }
 .hero .btn.main{ background:var(--white); color:var(--sage-d); }
 .hero :focus-visible{ outline-color:var(--white); }
 @media (hover:hover){ .hero .btn:hover{ background:var(--ink); border-color:var(--ink); color:var(--white); } }
-.hero .slides{ position:relative; margin:0 calc(var(--gut) * -1); aspect-ratio:4/5; max-height:62svh; width:auto; overflow:hidden; background:var(--sage-d); }
+.hero .slides{ position:relative; margin:0 calc(var(--gut) * -1); aspect-ratio:4/5; max-height:62svh; width:calc(100% + 2 * var(--gut)); overflow:hidden; background:var(--sage-d); }
 .hero .slides img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity 1.2s ease; }
 .hero .slides img.on{ opacity:1; }
 .hero .slides .cap{ position:absolute; left:16px; bottom:16px; padding:.25em .9em; background:rgba(38,48,31,.72); color:var(--white); border-radius:var(--r); font-size:.88rem; font-weight:600; letter-spacing:.04em; }
@@ -204,6 +204,7 @@ html:not(.js) .btabs{ display:none; }
 .bpanel > h3{ font-size:1.25rem; font-weight:700; color:var(--ink); }
 .js .bpanel > h3{ display:none; }
 .bgrid{ display:grid; gap:24px; }
+.bnote{ margin-bottom:18px; font-weight:600; color:var(--sage-d); }
 .ways{ display:grid; gap:14px; }
 .ways dt{ font-size:.86rem; font-weight:700; color:var(--sage-d); }
 .ways dd{ margin-top:2px; font-size:.95rem; color:var(--ink); }
@@ -251,7 +252,7 @@ html:not(.js) .btabs{ display:none; }
   .site-foot{ padding-bottom:56px; }
   .hero .wrap{ grid-template-columns:minmax(0,7fr) minmax(0,5fr); align-items:stretch; gap:48px; }
   .hero .txt{ align-self:center; padding:72px 0; }
-  .hero .slides{ margin:0 calc(-1 * (var(--gut) + max(0px, (100vw - var(--wrap)) / 2))) 0 0; aspect-ratio:auto; max-height:none; min-height:600px; }
+  .hero .slides{ width:auto; margin:0 calc(-1 * (var(--gut) + max(0px, (100vw - var(--wrap)) / 2))) 0 0; aspect-ratio:auto; max-height:none; min-height:600px; }
   .about .grid{ grid-template-columns:minmax(0,6fr) minmax(0,5fr); gap:64px; align-items:center; }
   .cares{ grid-template-columns:repeat(4,minmax(0,1fr)); }
   .academy .grid{ grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:64px; align-items:center; }
@@ -298,7 +299,7 @@ html:not(.js) .btabs{ display:none; }
 <header class="site-head" id="top">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="끌올에스테틱 처음으로"><img src="kk-mark-g-v01.png" alt="" width="230" height="268" /><b>KKEULOL</b><small>끌올에스테틱</small></a>
-    <nav class="nav" aria-label="주요 메뉴"><a href="#care">관리</a><a href="#price">가격</a><a href="#academy">아카데미</a><a href="#branch">지점 안내</a><a class="btn main" href="https://naver.me/FlcJdSz9" target="_blank" rel="noopener">네이버 예약</a></nav>
+    <nav class="nav" aria-label="주요 메뉴"><a href="#care">관리</a><a href="#price">가격</a><a href="#academy">아카데미</a><a href="#branch">지점 안내</a><a class="btn main" href="#branch">지점별 예약</a></nav>
   </div>
   <nav class="snav" aria-label="섹션 바로가기"><a href="#about">소개</a><a href="#care">관리</a><a href="#price">가격</a><a href="#academy">아카데미</a><a href="#branch">지점 안내</a></nav>
 </header>
@@ -314,7 +315,7 @@ html:not(.js) .btabs{ display:none; }
         <p class="lead">13년 경력 피부전문가가 직접 설립한 프리미엄 에스테틱입니다.</p>
         <ul class="branches" aria-label="지점"><li>둔산본점</li><li>청주점</li><li>신탄점</li></ul>
         <div class="btns">
-          <a class="btn main" href="https://naver.me/FlcJdSz9" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-cal"/></svg>네이버 예약</a>
+          <a class="btn main" href="#branch"><svg aria-hidden="true"><use href="#i-cal"/></svg>지점별 예약 · 문의</a>
           <a class="btn" href="https://pf.kakao.com/_PrxeQb" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-chat"/></svg>카카오채널 문의</a>
         </div>
       </div>
@@ -330,8 +331,8 @@ html:not(.js) .btabs{ display:none; }
 
   <div class="facts" aria-label="한눈에 보기">
     <ul class="wrap">
-      <li><span>1 : 1</span>대표원장 1:1 케어</li>
-      <li><span>4 / day</span>하루 단 4명 예약제</li>
+      <li><span>1 : 1</span>1:1 맞춤케어</li>
+      <li><span>Reserved</span>예약제 운영</li>
       <li><span>Custom</span>회차별 맞춤관리</li>
       <li><span>No kids</span>노키즈존</li>
     </ul>
@@ -362,7 +363,7 @@ html:not(.js) .btabs{ display:none; }
       </div>
       <div class="cares">
         <article class="care reveal"><p class="en">Contour</p><h3>윤곽 · 리프팅</h3><p>3D 윤곽 3종 · 끌올 윤곽 5종 MAX · 모찌탱탱 끌프팅</p><a class="go" href="#price" data-tab="t-line">윤곽 가격 보기</a></article>
-        <article class="care reveal"><p class="en">Wedding</p><h3>웨딩 · 예신관리</h3><p>피부상태와 웨딩일정에 맞춘 1:1 맞춤케어</p><a class="go" href="#price" data-tab="t-sig">시그니처 가격 보기</a></article>
+        <article class="care reveal"><p class="en">Wedding</p><h3>웨딩 · 예신관리</h3><p>대전웨딩관리 · 대전예신관리</p></article>
         <article class="care reveal"><p class="en">Trouble</p><h3>여드름 · 트러블</h3><p>여드름 등드름 가드름 · 여드름 흔적 · 맨즈케어</p><a class="go" href="#price" data-tab="t-acne">여드름 가격 보기</a></article>
         <article class="care reveal"><p class="en">Body</p><h3>바디라인</h3><p>드레스라인 · 등 · 골반 · 바이오본드 집중 회복관리</p><a class="go" href="#price" data-tab="t-body">바디 가격 보기</a></article>
       </div>
@@ -376,12 +377,12 @@ html:not(.js) .btabs{ display:none; }
         <h2 class="h2" id="price-h">Price list<span class="ko">관리 가격</span></h2>
       </div>
       <div class="tabs" role="tablist" aria-label="관리 종류"><button type="button" role="tab" id="t-sig" aria-controls="p-sig" aria-selected="true">시그니처</button><button type="button" role="tab" id="t-face" aria-controls="p-face" aria-selected="false">두피 · 페이셜</button><button type="button" role="tab" id="t-line" aria-controls="p-line" aria-selected="false">윤곽 · 리프팅</button><button type="button" role="tab" id="t-acne" aria-controls="p-acne" aria-selected="false">여드름</button><button type="button" role="tab" id="t-body" aria-controls="p-body" aria-selected="false">바디</button></div>
-      <div class="mpanel" id="p-sig" role="tabpanel" aria-labelledby="t-sig" tabindex="0"><h3>Signature</h3><div class="mgroups"><div class="mgroup"><h4>끌올 시그니처 회원가</h4><ul class="mlist"><li><span>하이드라 글로우 (60MIN)</span><b>70,000원</b></li><li><span>리제네시스 (60MIN)</span><b>80,000원</b></li><li><span>테르마 캄 (50MIN)</span><b>80,000원</b></li><li><span>퓨어 리셋 (60MIN)</span><b>80,000원</b></li><li><span>에이지 스컬프트 (60MIN)</span><b>90,000원</b></li></ul></div></div></div>
-      <div class="mpanel" id="p-face" role="tabpanel" aria-labelledby="t-face" tabindex="0"><h3>Facial</h3><div class="mgroups"><div class="mgroup"><h4>두피&amp;페이셜 회원가</h4><ul class="mlist"><li><span>안면 필라테스 (45MIN)</span><b>90,000원</b></li><li><span>O2 산소 재생부스터 (50MIN)</span><b>80,000원</b></li><li><span>두피 풀페이스 스케일링 (45MIN)</span><b>50,000원</b></li></ul></div><div class="mgroup"><h4>한번에 같이 받을래요</h4><ul class="mlist"><li><span>브레인테라피(두피)+데콜테 30MIN</span><b>59,000원</b></li><li><span>백 &amp; 페이셜 (60MIN)</span><b>99,000원</b></li><li><span>페이셜 &amp; 복부 (60MIN)</span><b>79,000원</b></li></ul></div><div class="mgroup"><h4>사이드 케어 회원 한정</h4><ul class="mlist"><li><span>블랙 피지아웃 (단독 진행 불가)</span><b>9,900원</b></li><li><span>프리미엄 데콜테 추가 (20MIN)</span><b>39,900원</b></li></ul></div></div></div>
-      <div class="mpanel" id="p-line" role="tabpanel" aria-labelledby="t-line" tabindex="0"><h3>Contour</h3><div class="mgroups"><div class="mgroup"><h4>끌올 회원가</h4><ul class="mlist"><li><span>3D 윤곽 3종 (50MIN)</span><b>99,000원</b></li><li><span>끌올 윤곽 5종 MAX (80MIN)</span><b>250,000원</b></li></ul></div><div class="mgroup"><h4>탄력 리프팅</h4><ul class="mlist"><li><span>모찌탱탱 끌프팅</span><b>99,000원</b></li></ul></div></div></div>
-      <div class="mpanel" id="p-acne" role="tabpanel" aria-labelledby="t-acne" tabindex="0"><h3>Trouble</h3><div class="mgroups"><div class="mgroup"><h4>여드름 흔적 순삭</h4><ul class="mlist"><li><span>여드름 흔적 순삭 (40MIN)</span><b>88,000원</b></li><li><span>PREMIUM 순금필 (45MIN)</span><b>180,000원</b></li></ul></div><div class="mgroup"><h4>끌올 트러블 care</h4><ul class="mlist"><li><span>여드름 4주 패키지</span><b>399,000원</b></li><li><span>여드름 10주 패키지</span><b>899,000원</b></li></ul></div><div class="mgroup"><h4>맨즈케어</h4><ul class="mlist"><li><span>풀페이스 스케일링+수분 (30MIN)</span><b>39,900원</b></li><li><span>여드름 빠이 (50MIN)</span><b>69,900원</b></li></ul></div></div></div>
+      <div class="mpanel" id="p-sig" role="tabpanel" aria-labelledby="t-sig" tabindex="0"><h3>Signature</h3><div class="mgroups"><div class="mgroup"><h4>끌올 시그니처 회원가</h4><ul class="mlist"><li><span>하이드라 글로우&nbsp;(60MIN)</span><b>70,000원</b></li><li><span>리제네시스&nbsp;(60MIN)</span><b>80,000원</b></li><li><span>테르마 캄&nbsp;(50MIN)</span><b>80,000원</b></li><li><span>퓨어 리셋&nbsp;(60MIN)</span><b>80,000원</b></li><li><span>에이지 스컬프트&nbsp;(60MIN)</span><b>90,000원</b></li></ul></div></div></div>
+      <div class="mpanel" id="p-face" role="tabpanel" aria-labelledby="t-face" tabindex="0"><h3>Facial</h3><div class="mgroups"><div class="mgroup"><h4>두피&amp;페이셜 회원가</h4><ul class="mlist"><li><span>안면 필라테스&nbsp;(45MIN)</span><b>90,000원</b></li><li><span>O2 산소 재생부스터&nbsp;(50MIN)</span><b>80,000원</b></li><li><span>두피 풀페이스 스케일링&nbsp;(45MIN)</span><b>50,000원</b></li></ul></div><div class="mgroup"><h4>한번에 같이 받을래요</h4><ul class="mlist"><li><span>브레인테라피(두피)+데콜테 30MIN</span><b>59,000원</b></li><li><span>백 &amp; 페이셜&nbsp;(60MIN)</span><b>99,000원</b></li><li><span>페이셜 &amp; 복부&nbsp;(60MIN)</span><b>79,000원</b></li></ul></div><div class="mgroup"><h4>사이드 케어 회원 한정</h4><ul class="mlist"><li><span>블랙 피지아웃 (단독 진행 불가)</span><b>9,900원</b></li><li><span>프리미엄 데콜테 추가&nbsp;(20MIN)</span><b>39,900원</b></li></ul></div></div></div>
+      <div class="mpanel" id="p-line" role="tabpanel" aria-labelledby="t-line" tabindex="0"><h3>Contour</h3><div class="mgroups"><div class="mgroup"><h4>끌올 회원가</h4><ul class="mlist"><li><span>3D 윤곽 3종&nbsp;(50MIN)</span><b>99,000원</b></li><li><span>끌올 윤곽 5종 MAX&nbsp;(80MIN)</span><b>250,000원</b></li></ul></div><div class="mgroup"><h4>탄력 리프팅</h4><ul class="mlist"><li><span>모찌탱탱 끌프팅</span><b>99,000원</b></li></ul></div></div></div>
+      <div class="mpanel" id="p-acne" role="tabpanel" aria-labelledby="t-acne" tabindex="0"><h3>Trouble</h3><div class="mgroups"><div class="mgroup"><h4>여드름 흔적 순삭</h4><ul class="mlist"><li><span>여드름 흔적 순삭&nbsp;(40MIN)</span><b>88,000원</b></li><li><span>PREMIUM 순금필&nbsp;(45MIN)</span><b>180,000원</b></li></ul></div><div class="mgroup"><h4>끌올 트러블 care</h4><ul class="mlist"><li><span>여드름 4주 패키지</span><b>399,000원</b></li><li><span>여드름 10주 패키지</span><b>899,000원</b></li></ul></div><div class="mgroup"><h4>맨즈케어</h4><ul class="mlist"><li><span>풀페이스 스케일링+수분&nbsp;(30MIN)</span><b>39,900원</b></li><li><span>여드름 빠이&nbsp;(50MIN)</span><b>69,900원</b></li></ul></div></div></div>
       <div class="mpanel" id="p-body" role="tabpanel" aria-labelledby="t-body" tabindex="0"><h3>Body</h3><div class="mgroups"><div class="mgroup"><h4>바디 프로그램</h4><ul class="mlist"><li><span>전신관리</span><b>180,000원</b></li><li><span>후면 전신</span><b>130,000원</b></li><li><span>상체 (등 + 복부 + 가슴)</span><b>130,000원</b></li><li><span>등·골반</span><b>80,000원</b></li><li><span>하체+골반</span><b>70,000원</b></li><li><span>복부 S-수기+에너지테라피+캐비테이션</span><b>70,000원</b></li></ul></div><div class="mgroup"><h4>바이오본드 집중 회복관리</h4><ul class="mlist"><li><span>팔 바이오본드 집중관리 5회</span><b>750,000원</b></li><li><span>복부 바이오본드 집중관리 5회</span><b>980,000원</b></li><li><span>허벅지 바이오본드 집중관리 5회</span><b>1,180,000원</b></li><li><span>등 브라라인 바이오본드 관리 5회</span><b>790,000원</b></li><li><span>상체 통합 바이오본드 관리 5회</span><b>1,320,000원</b></li><li><span>하체 통합 바이오본드 관리 5회</span><b>1,580,000원</b></li><li><span>전신 바이오본드 집중관리 5회</span><b>2,480,000원</b></li></ul></div></div></div>
-      <p class="mnote">가격은 둔산본점 네이버 플레이스 가격표 기준이에요(회원가 표시 항목 포함). 청주점 · 신탄점은 메뉴와 가격이 다를 수 있어요. 첫 방문 혜택은 예약 · 문의 때 안내드려요.</p>
+      <p class="mnote">가격은 둔산본점 네이버 플레이스 가격표 기준이에요. 묶음 이름에 '회원가'가 붙은 항목은 회원 기준 가격이에요. 청주점 · 신탄점은 메뉴와 가격이 다를 수 있어요.</p>
     </div>
   </section>
 
@@ -408,11 +409,11 @@ html:not(.js) .btabs{ display:none; }
       <div class="head reveal">
         <p class="no">05 · Branch</p>
         <h2 class="h2" id="br-h">Branches<span class="ko">둔산본점 · 청주점 · 신탄점</span></h2>
-        <p>관리 중에는 통화가 어렵습니다 문자부탁드려요</p>
       </div>
       <div class="btabs" role="tablist" aria-label="지점"><button type="button" role="tab" id="b-dun" aria-controls="bp-dun" aria-selected="true">둔산본점</button><button type="button" role="tab" id="b-cj" aria-controls="bp-cj" aria-selected="false">청주점</button><button type="button" role="tab" id="b-st" aria-controls="bp-st" aria-selected="false">신탄점</button></div>
       <div class="bpanel" id="bp-dun" role="tabpanel" aria-labelledby="b-dun" tabindex="0">
         <h3>둔산본점</h3>
+        <p class="bnote">관리 중에는 통화가 어렵습니다 문자부탁드려요</p>
         <div class="bgrid">
           <div>
             <dl class="ways">
@@ -442,14 +443,11 @@ html:not(.js) .btabs{ display:none; }
           <div class="row"><dt>시간</dt><dd><span class="hours"><span>월 – 금</span><span class="nw">10:00 - 20:00</span><span>토</span><span class="nw">11:00 - 16:00</span><span>일</span><span>정기휴무 (매주 일요일)</span></span></dd></div>
           <div class="row"><dt>문의</dt><dd><a href="tel:050713894016">0507-1389-4016</a> · <a href="https://www.instagram.com/kkeulol_cheongju" target="_blank" rel="noopener">인스타그램 <span class="nw">@kkeulol_cheongju</span></a></dd></div>
         </dl>
-        <div class="btns"><a class="btn main" href="https://pf.kakao.com/_PrxeQb" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-chat"/></svg>카카오채널 문의</a><a class="btn" href="https://map.naver.com/p/entry/place/2071958937" target="_blank" rel="noopener">네이버 지도 길찾기</a></div>
+        <div class="btns"><a class="btn main" href="tel:050713894016">청주점 전화 0507-1389-4016</a><a class="btn" href="https://www.instagram.com/kkeulol_cheongju" target="_blank" rel="noopener">청주점 인스타그램</a><a class="btn" href="https://map.naver.com/p/entry/place/2071958937" target="_blank" rel="noopener">네이버 지도 길찾기</a></div>
         <iframe class="mapframe" src="https://www.google.com/maps?q=%EC%B6%A9%EB%B6%81%20%EC%B2%AD%EC%A3%BC%EC%8B%9C%20%ED%9D%A5%EB%8D%95%EA%B5%AC%20%EA%B0%80%EB%A1%9C%EC%88%98%EB%A1%9C1164%EB%B2%88%EA%B8%B8%2041-33&amp;z=17&amp;output=embed" title="끌올에스테틱 청주점 위치 지도 · 충북 청주시 흥덕구 가로수로1164번길 41-33" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
       </div>
       <div class="bpanel" id="bp-st" role="tabpanel" aria-labelledby="b-st" tabindex="0">
         <h3>신탄점</h3>
-        <dl class="ways">
-          <div><dt>위치</dt><dd>동일스위트 1단지 후문상가 B동 207호</dd></div>
-        </dl>
         <dl class="info">
           <div class="row"><dt>주소</dt><dd>대전 대덕구 대청로 43 동일스위트1단지 <span class="nw">후문상가 B동 207호</span></dd></div>
           <div class="row"><dt>시간</dt><dd><span class="hours"><span>월 – 금</span><span class="nw">10:00 - 21:00</span><span>토</span><span class="nw">10:00 - 15:00</span><span>일</span><span>정기휴무 (매주 일요일)</span></span></dd></div>
@@ -466,15 +464,15 @@ html:not(.js) .btabs{ display:none; }
   <div class="wrap">
     <p class="fl"><img src="kk-mark-g-v01.png" alt="" width="230" height="268" loading="lazy" /><b>KKEULOL</b></p>
     <p>끌올에스테틱 · 둔산본점 · 청주점 · 신탄점<br />둔산본점 대전 서구 둔산중로78번길 26 B101호 · <a href="sms:050713902643">0507-1390-2643</a></p>
-    <p class="links"><a href="https://naver.me/FlcJdSz9" target="_blank" rel="noopener">네이버 예약</a><a href="https://pf.kakao.com/_PrxeQb" target="_blank" rel="noopener">카카오채널 문의</a><a href="https://naver.me/FdqYy2Z6" target="_blank" rel="noopener">홈케어 구매</a><a href="https://www.instagram.com/kkeulol_aesthetic" target="_blank" rel="noopener">인스타그램 <span class="nw">@kkeulol_aesthetic</span></a></p>
+    <p class="links"><a href="https://naver.me/FlcJdSz9" target="_blank" rel="noopener">둔산본점 네이버 예약</a><a href="https://pf.kakao.com/_PrxeQb" target="_blank" rel="noopener">카카오채널 문의</a><a href="https://naver.me/FdqYy2Z6" target="_blank" rel="noopener">홈케어 구매</a><a href="https://www.instagram.com/kkeulol_aesthetic" target="_blank" rel="noopener">인스타그램 <span class="nw">@kkeulol_aesthetic</span></a></p>
     <p class="copy">아이들의 안전과 편안한 관리 환경을 위해 노키즈존으로 운영됩니다. 양해 부탁드립니다.<br />© 끌올에스테틱 KKEULOL</p>
   </div>
 </footer>
 
 <nav class="quick" aria-label="빠른 연락">
   <a href="https://pf.kakao.com/_PrxeQb" target="_blank" rel="noopener">카카오채널</a>
-  <a href="https://naver.me/FlcJdSz9" target="_blank" rel="noopener">네이버 예약</a>
-  <a href="sms:050713902643">문자 문의</a>
+  <a href="https://naver.me/FlcJdSz9" target="_blank" rel="noopener">둔산본점 예약</a>
+  <a href="#branch">지점 안내</a>
 </nav>
 
 <script>
